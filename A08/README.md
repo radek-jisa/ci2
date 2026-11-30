@@ -56,5 +56,21 @@ An internet connection is required. The server is stopped with Ctrl+C.
 Input SMILES: `OC(=O)c1ccc(cc1)C(O)=O`
 
 ```
-<PASTE THE TEXT CONTENT OF THE WEB PAGE HERE>
+TEREPHTHALIC ACID
+ChEMBL ID	CHEMBL1374420
+Molecule type	Small molecule
+Max phase	None
+Canonical SMILES	O=C(O)c1ccc(C(=O)O)cc1
+Standard InChI	InChI=1S/C8H6O4/c9-7(10)5-1-2-6(4-3-5)8(11)12/h1-4H,(H,9,10)(H,11,12)
+Standard InChIKey	KKEYFWRCBNTPAC-UHFFFAOYSA-N
+Molecular formula	C8H6O4
+Molecular weight	166.13
+AlogP	1.08
+H-bond acceptors / donors	2 / 2
+Polar surface area	74.60
+Rotatable bonds	2
+Aromatic rings	1
+Heavy atoms	12
+Rule-of-five violations	0
+Synonyms	
 ```
