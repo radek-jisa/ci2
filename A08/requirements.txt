@@ -1,0 +1,4 @@
+flask
+chembl_webresource_client
+requests
+rdkit

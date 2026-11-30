@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ChEMBL compound search</title>
+  <style>
+    body { font-family: sans-serif; max-width: 800px; margin: 2em auto; padding: 0 1em; }
+    input[type=text] { width: 65%; padding: .4em; }
+    button { padding: .4em 1em; }
+    table { border-collapse: collapse; margin-top: 1em; width: 100%; }
+    td, th { border: 1px solid #ccc; padding: .4em .7em; text-align: left; vertical-align: top; }
+    th { width: 30%; background: #f4f4f4; }
+    td { word-break: break-all; }
+    .error { color: #b00020; }
+  </style>
+</head>
+<body>
+  <h1>ChEMBL compound search</h1>
+
+  <form method="post">
+    <label>SMILES:
+      <input type="text" name="smiles" value="{{ smiles }}" placeholder="e.g. OC(=O)c1ccc(cc1)C(O)=O" required>
+    </label>
+    <button type="submit">Search</button>
+  </form>
+
+  {% if error %}
+    <p class="error">{{ error }}</p>
+  {% endif %}
+
+  {% if c %}
+    <h2>{{ c.name or "(no preferred name)" }}</h2>
+    <table>
+      <tr><th>ChEMBL ID</th>
+          <td><a href="https://www.ebi.ac.uk/chembl/compound_report_card/{{ c.id }}/">{{ c.id }}</a></td></tr>
+      <tr><th>Molecule type</th><td>{{ c.type }}</td></tr>
+      <tr><th>Max phase</th><td>{{ c.max_phase }}</td></tr>
+      <tr><th>Canonical SMILES</th><td>{{ c.smiles }}</td></tr>
+      <tr><th>Standard InChI</th><td>{{ c.inchi }}</td></tr>
+      <tr><th>Standard InChIKey</th><td>{{ c.inchikey }}</td></tr>
+      <tr><th>Molecular formula</th><td>{{ c.formula }}</td></tr>
+      <tr><th>Molecular weight</th><td>{{ c.mwt }}</td></tr>
+      <tr><th>AlogP</th><td>{{ c.alogp }}</td></tr>
+      <tr><th>H-bond acceptors / donors</th><td>{{ c.hba }} / {{ c.hbd }}</td></tr>
+      <tr><th>Polar surface area</th><td>{{ c.psa }}</td></tr>
+      <tr><th>Rotatable bonds</th><td>{{ c.rtb }}</td></tr>
+      <tr><th>Aromatic rings</th><td>{{ c.aromatic_rings }}</td></tr>
+      <tr><th>Heavy atoms</th><td>{{ c.heavy_atoms }}</td></tr>
+      <tr><th>Rule-of-five violations</th><td>{{ c.ro5 }}</td></tr>
+      <tr><th>Synonyms</th><td>{{ c.synonyms | join(", ") }}</td></tr>
+    </table>
+  {% endif %}
+</body>
+</html>
